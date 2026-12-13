@@ -1,6 +1,7 @@
 package com.github.alexthe666.alexsmobs.mixin.fabric;
 
 import com.github.alexthe666.alexsmobs.entity.IMultipartOwner;
+import com.github.alexthe666.alexsmobs.fabric.entity.MultipartOwners;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.entity.LevelEntityGetter;
@@ -60,7 +61,7 @@ public abstract class FabricLevelMultipartMixin {
         // so this only widens who gets considered, never what gets returned.
         final double partReach = 16.0D;
         List<Entity> added = new ArrayList<>(0);
-        this.getEntities().get(area.inflate(partReach), candidate -> {
+        MultipartOwners.forEachNear((Level) (Object) this, this.getEntities(), area.inflate(partReach), candidate -> {
             if (candidate instanceof IMultipartOwner owner && owner.isMultipartEntity() && candidate != except) {
                 com.github.alexthe666.alexsmobs.fabric.entity.PartEntity<?>[] parts = owner.getParts();
                 if (parts != null) {
